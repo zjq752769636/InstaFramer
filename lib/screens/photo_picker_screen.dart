@@ -5,7 +5,6 @@ import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import '../blocs/photo_bloc/photo_bloc.dart';
 import '../blocs/photo_bloc/photo_event.dart';
 import '../blocs/photo_bloc/photo_state.dart';
-import '../services/photo_permission_service.dart';
 
 /// Photo picker service for InstaFramer.
 ///
@@ -29,16 +28,7 @@ class PhotoPickerScreen {
   /// [context] - BuildContext to access BLoC and show dialogs
   static Future<void> pickPhotos(BuildContext context) async {
     try {
-      final hasPermission =
-          await PhotoPermissionService.requestPhotosPermission();
-      if (!hasPermission) {
-        // Permission denied - show dialog to guide user to settings
-        if (context.mounted) {
-          _showPermissionDeniedDialog(context);
-        }
-        return;
-      }
-
+      // Let wechat_assets_picker request and validate media access itself.
       // Get currently selected photos if any
       final currentState = context.read<PhotoBloc>().state;
       final List<AssetEntity> selectedAssets = currentState is PhotosLoadedState
@@ -95,15 +85,7 @@ class PhotoPickerScreen {
   /// [context] - BuildContext to access permissions and show dialogs
   static Future<AssetEntity?> pickSinglePhoto(BuildContext context) async {
     try {
-      final hasPermission =
-          await PhotoPermissionService.requestPhotosPermission();
-      if (!hasPermission) {
-        if (context.mounted) {
-          _showPermissionDeniedDialog(context);
-        }
-        return null;
-      }
-
+      // Let wechat_assets_picker request and validate media access itself.
       final List<AssetEntity>? result = await AssetPicker.pickAssets(
         context,
         pickerConfig: AssetPickerConfig(
