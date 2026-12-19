@@ -20,10 +20,8 @@ class PhotoPickerScreen {
   /// Launch the photo picker and handle photo selection.
   ///
   /// Workflow:
-  /// 1. Request Android photo permissions
-  /// 2. Show permission dialog if denied
-  /// 3. Launch wechat_assets_picker with custom theme
-  /// 4. Dispatch [PhotosSelected] event to [PhotoBloc] with results
+  /// 1. Launch wechat_assets_picker, which handles media access
+  /// 2. Dispatch [PhotosSelected] event to [PhotoBloc] with results
   ///
   /// [context] - BuildContext to access BLoC and show dialogs
   static Future<void> pickPhotos(BuildContext context) async {
@@ -78,7 +76,7 @@ class PhotoPickerScreen {
 
   /// Launch the photo picker for a single photo (the panorama flow).
   ///
-  /// Same permission handling and error dialogs as [pickPhotos], but limited
+  /// Same picker and error handling as [pickPhotos], but limited
   /// to one asset and **returns** it instead of dispatching to [PhotoBloc].
   /// The caller routes the result to `PanoramaBloc`.
   ///
@@ -144,35 +142,6 @@ class PhotoPickerScreen {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  /// Show permission denied dialog with option to open system settings.
-  ///
-  /// Guides the user to grant photo access permissions through Android settings.
-  static void _showPermissionDeniedDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Permission Required'),
-        content: const Text(
-          'InstaFramer needs access to your photos to frame them. '
-          'Please grant photo access permission in Settings.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(context);
-              PhotoManager.openSetting();
-            },
-            child: const Text('Open Settings'),
-          ),
-        ],
       ),
     );
   }
