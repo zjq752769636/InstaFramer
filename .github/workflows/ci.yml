@@ -1,6 +1,7 @@
 name: CI
 
 # Builds the release APK on every push and on demand, and hands it back as a
+# Triggered after Actions was enabled for the fork.
 # downloadable artifact. Deliberately publishes nothing: `release.yml` owns
 # releasing and stays triggered by `v*.*.*` tags alone, so verifying a build
 # never risks putting one in front of the public.
